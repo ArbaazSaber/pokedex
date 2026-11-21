@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/ArbaazSaber/pokedex/internal/pokeapi"
 )
 
 type cliCommand struct {
@@ -14,7 +16,10 @@ type cliCommand struct {
 }
 
 type config struct {
-	commands map[string]cliCommand
+	commands            map[string]cliCommand
+	pokeapiClient       pokeapi.Client
+	NextLocationURL     *string
+	PreviousLocationURL *string
 }
 
 func cleanInput(input string) []string {

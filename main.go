@@ -1,7 +1,14 @@
 package main
 
+import (
+	"time"
+
+	"github.com/ArbaazSaber/pokedex/internal/pokeapi"
+)
+
 func main() {
-	startRepl(&config{
+	pokeClient := pokeapi.NewClient(5 * time.Second)
+	cfg := &config{
 		commands: map[string]cliCommand{
 			"exit": {
 				name:        "exit",
@@ -13,6 +20,18 @@ func main() {
 				description: "Displays the help message",
 				callback:    commandHelp,
 			},
+			"map": {
+				name:        "map",
+				description: "Displays the 20 location areas, entering this command again gives the next 20 areas",
+				callback:    commandMap,
+			},
+			"mapb": {
+				name:        "mapb",
+				description: "Displays the previous 20 location areas, entering this command on first page, returns the same",
+				callback:    commandMapBack,
+			},
 		},
-	})
+		pokeapiClient: pokeClient,
+	}
+	startRepl(cfg)
 }
