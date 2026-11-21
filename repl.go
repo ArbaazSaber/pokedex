@@ -7,6 +7,28 @@ import (
 	"strings"
 )
 
+type cliCommand struct {
+	name        string
+	description string
+	callback    func() error
+}
+
+func getSupportedCommands() map[string]cliCommand {
+	return map[string]cliCommand{
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+		"help": {
+			name:        "help",
+			description: "Displays the help message",
+			callback:    commandHelp,
+		},
+	}
+
+}
+
 func cleanInput(input string) []string {
 	output := []string{}
 	i := 0
@@ -35,8 +57,12 @@ func startRepl() {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
 		command := scanner.Text()
-		var cleanCommand []string
-		cleanCommand = cleanInput(command)
-		fmt.Printf("Your command was: %s\n", cleanCommand[0])
+
+		supportedCommands := getSupportedCommands()
+		if cmd, ok := supportedCommands[command]; ok {
+			cmd.callback()
+		} else {
+			fmt.Println("Unknown command")
+		}
 	}
 }
