@@ -10,23 +10,11 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
 
-func getSupportedCommands() map[string]cliCommand {
-	return map[string]cliCommand{
-		"exit": {
-			name:        "exit",
-			description: "Exit the Pokedex",
-			callback:    commandExit,
-		},
-		"help": {
-			name:        "help",
-			description: "Displays the help message",
-			callback:    commandHelp,
-		},
-	}
-
+type config struct {
+	commands map[string]cliCommand
 }
 
 func cleanInput(input string) []string {
@@ -51,16 +39,18 @@ func cleanInput(input string) []string {
 	return output
 }
 
-func startRepl() {
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
 		command := scanner.Text()
 
-		supportedCommands := getSupportedCommands()
-		if cmd, ok := supportedCommands[command]; ok {
-			cmd.callback()
+		if cmd, ok := cfg.commands[command]; ok {
+			err := cmd.callback(cfg)
+			if err != nil {
+				fmt.Println(err)
+			}
 		} else {
 			fmt.Println("Unknown command")
 		}
