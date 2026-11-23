@@ -7,7 +7,7 @@ import (
 
 type Cache struct {
 	cache     map[string]cacheEntry
-	cacheLock sync.RWMutex
+	cacheLock *sync.RWMutex
 }
 
 type cacheEntry struct {
@@ -17,7 +17,8 @@ type cacheEntry struct {
 
 func NewCache(interval time.Duration) *Cache {
 	cache := &Cache{
-		cache: make(map[string]cacheEntry),
+		cache:     make(map[string]cacheEntry),
+		cacheLock: &sync.RWMutex{},
 	}
 	go cache.reapLoop(interval)
 	return cache
