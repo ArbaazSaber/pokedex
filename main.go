@@ -40,6 +40,11 @@ func main() {
 				description: "Attempts to catch a given pokemon. Usage: catch <pokemon_name>",
 				callback:    commandCatch,
 			},
+			"inspect": {
+				name:        "inspect",
+				description: "Inspect a pokemon present in the pokedex. Usage: inspect <pokemon_name>",
+				callback:    commandInspect,
+			},
 		},
 		pokeapiClient: pokeClient,
 	}
