@@ -35,6 +35,11 @@ func main() {
 				description: "Displays the pokemon present in a given area. Usage: explore <area_name>",
 				callback:    commandExplore,
 			},
+			"catch": {
+				name:        "catch",
+				description: "Attempts to catch a given pokemon. Usage: catch <pokemon_name>",
+				callback:    commandCatch,
+			},
 		},
 		pokeapiClient: pokeClient,
 	}

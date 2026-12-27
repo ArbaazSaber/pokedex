@@ -13,14 +13,14 @@ func printMapLocations(locations pokeapi.LocationArea) {
 }
 
 func commandMap(cfg *config, args []string) error {
-	locations, err := cfg.pokeapiClient.ListLocations(cfg.NextLocationURL)
+	locations, err := cfg.pokeapiClient.ListLocations(cfg.nextLocationURL)
 
 	if err != nil {
 		return err
 	}
 
-	cfg.NextLocationURL = locations.NextLocationURL
-	cfg.PreviousLocationURL = locations.PreviousLocationURL
+	cfg.nextLocationURL = locations.NextLocationURL
+	cfg.previousLocationURL = locations.PreviousLocationURL
 
 	printMapLocations(locations)
 
@@ -28,19 +28,19 @@ func commandMap(cfg *config, args []string) error {
 }
 
 func commandMapBack(cfg *config, args []string) error {
-	if cfg.PreviousLocationURL == nil {
+	if cfg.previousLocationURL == nil {
 		fmt.Println("you're on the first page")
 		return nil
 	}
 
-	locations, err := cfg.pokeapiClient.ListLocations(cfg.PreviousLocationURL)
+	locations, err := cfg.pokeapiClient.ListLocations(cfg.previousLocationURL)
 
 	if err != nil {
 		return err
 	}
 
-	cfg.NextLocationURL = locations.NextLocationURL
-	cfg.PreviousLocationURL = locations.PreviousLocationURL
+	cfg.nextLocationURL = locations.NextLocationURL
+	cfg.previousLocationURL = locations.PreviousLocationURL
 
 	printMapLocations(locations)
 

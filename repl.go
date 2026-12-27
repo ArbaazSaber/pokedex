@@ -18,8 +18,9 @@ type cliCommand struct {
 type config struct {
 	commands            map[string]cliCommand
 	pokeapiClient       pokeapi.Client
-	NextLocationURL     *string
-	PreviousLocationURL *string
+	nextLocationURL     *string
+	previousLocationURL *string
+	pokedex             map[string]pokeapi.PokemonDetail
 }
 
 func cleanInput(input string) []string {
