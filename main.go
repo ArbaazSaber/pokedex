@@ -45,6 +45,11 @@ func main() {
 				description: "Inspect a pokemon present in the pokedex. Usage: inspect <pokemon_name>",
 				callback:    commandInspect,
 			},
+			"pokedex": {
+				name:        "pokedex",
+				description: "Shows all the pokemon captured yet.",
+				callback:    commandPokedex,
+			},
 		},
 		pokeapiClient: pokeClient,
 	}

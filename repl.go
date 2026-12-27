@@ -52,6 +52,10 @@ func startRepl(cfg *config) {
 		scanner.Scan()
 		words := cleanInput(scanner.Text())
 
+		if err := scanner.Err(); err != nil {
+			fmt.Println("scan failed", err)
+		}
+
 		if len(words) == 0 {
 			continue
 		}
