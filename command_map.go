@@ -2,7 +2,15 @@ package main
 
 import (
 	"fmt"
+
+	"github.com/ArbaazSaber/pokedex/internal/pokeapi"
 )
+
+func printMapLocations(locations pokeapi.LocationArea) {
+	for _, location := range locations.Results {
+		fmt.Println(location.Name)
+	}
+}
 
 func commandMap(cfg *config) error {
 	locations, err := cfg.pokeapiClient.ListLocations(cfg.NextLocationURL)
@@ -14,9 +22,7 @@ func commandMap(cfg *config) error {
 	cfg.NextLocationURL = locations.NextLocationURL
 	cfg.PreviousLocationURL = locations.PreviousLocationURL
 
-	for _, location := range locations.Results {
-		fmt.Println(location.Name)
-	}
+	printMapLocations(locations)
 
 	return nil
 }
@@ -36,9 +42,7 @@ func commandMapBack(cfg *config) error {
 	cfg.NextLocationURL = locations.NextLocationURL
 	cfg.PreviousLocationURL = locations.PreviousLocationURL
 
-	for _, location := range locations.Results {
-		fmt.Println(location.Name)
-	}
+	printMapLocations(locations)
 
 	return nil
 
