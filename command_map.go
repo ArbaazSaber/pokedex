@@ -12,7 +12,7 @@ func printMapLocations(locations pokeapi.LocationArea) {
 	}
 }
 
-func commandMap(cfg *config) error {
+func commandMap(cfg *config, args []string) error {
 	locations, err := cfg.pokeapiClient.ListLocations(cfg.NextLocationURL)
 
 	if err != nil {
@@ -27,7 +27,7 @@ func commandMap(cfg *config) error {
 	return nil
 }
 
-func commandMapBack(cfg *config) error {
+func commandMapBack(cfg *config, args []string) error {
 	if cfg.PreviousLocationURL == nil {
 		fmt.Println("you're on the first page")
 		return nil

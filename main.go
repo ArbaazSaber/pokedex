@@ -30,6 +30,11 @@ func main() {
 				description: "Displays the previous 20 location areas, entering this command on first page, returns the same",
 				callback:    commandMapBack,
 			},
+			"explore": {
+				name:        "explore",
+				description: "Displays the pokemon present in a given area. Usage: explore <area_name>",
+				callback:    commandExplore,
+			},
 		},
 		pokeapiClient: pokeClient,
 	}
